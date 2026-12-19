@@ -1,0 +1,29 @@
+4-36 backward-pass animation: numbers on screen (recomputed by make_backward_animation.py numbers)
+
+Same network and example as the forward pass: x = (0.8, 0.6), y = 1.0, alpha = 0.5.
+forward 1: h1 = 0.5793, h2 = 0.5744, y_hat = 0.5789, L = 0.0887
+
+dL/dy_hat = y_hat - y = -0.4211
+dy_hat/dz = y_hat(1 - y_hat) = 0.2438;  delta_out = -0.1027
+dL/dv1 = delta_out * h1 = -0.0595;  dL/dv2 = delta_out * h2 = -0.0590;  dL/dc = -0.1027
+delta1 = delta_out * v1 * h1(1-h1) = -0.1027 * 0.7 * 0.2437 = -0.0175
+dL/dw1 = -0.0140, dL/dw2 = -0.0105, dL/db1 = -0.0175
+delta2 = delta_out * v2 * h2(1-h2) = -0.1027 * (-0.5) * 0.2445 = 0.0125
+dL/dw3 = 0.0100, dL/dw4 = 0.0075, dL/db2 = 0.0125
+
+update w_new = w - 0.5 * gradient:
+  w1: 0.5 -> 0.5070
+  w2: -0.3 -> -0.2947
+  w3: 0.2 -> 0.1950
+  w4: 0.4 -> 0.3962
+  b1: 0.1 -> 0.1088
+  b2: -0.1 -> -0.1063
+  v1: 0.7 -> 0.7297
+  v2: -0.5 -> -0.4705
+  c: 0.2 -> 0.2513
+
+forward 2: y_hat = 0.6007, L = 0.0797  (10.1% lower)
+loss after 60 steps: 0.0062
+
+Rounding: the screen works with 4-decimal numbers; where that changes the 4th decimal it shows '≈' and the
+exact value. Every gradient is also checked against a finite-difference derivative in nn_numbers.py.

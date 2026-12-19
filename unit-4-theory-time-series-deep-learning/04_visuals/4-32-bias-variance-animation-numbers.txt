@@ -1,0 +1,35 @@
+4-32 bias-variance animation: numbers on screen (from make_numbers.py L32, asserted in make_bv_animation.py)
+
+Synthetic data (made by the course script): true curve f(x) = sin(2 pi x), noise sigma = 0.3 (sigma^2 = 0.09),
+10 fixed x positions [0.0, 0.1111, 0.2222, 0.3333, 0.4444, 0.5556, 0.6667, 0.7778, 0.8889, 1.0]; 300 training sets (new noise each time, random seed 1); the first 20 are drawn.
+
+Training set 1 (y values): 0.104, 0.889, 1.084, 0.475, 0.614, -0.208, -1.027, -0.810, -0.533, 0.088
+  training error (MSE) on set 1: degree 1 = 0.2701, degree 9 = 0.0000 (passes through all 10 points)
+
+degree  bias^2   variance  noise   total    avg training error
+  1     0.2271   0.0158    0.0900  0.3329   0.3381
+  2     0.2272   0.0223    0.0900  0.3395   0.3295
+  3     0.0062   0.0293    0.0900  0.1255   0.0605
+  4     0.0063   0.0374    0.0900  0.1337   0.0511
+  5     0.0002   0.0461    0.0900  0.1363   0.0358
+  6     0.0003   0.0581    0.0900  0.1484   0.0267
+  7     0.0003   0.0823    0.0900  0.1726   0.0161
+  8     0.0005   0.1278    0.0900  0.2183   0.0087
+  9     0.0032   0.5555    0.0900  0.6487   0.0000
+Lowest total: degree 3.
+
+Ridge (L2) on the degree-9 model (powers of t = 2x - 1), same 300 sets:
+lambda      bias^2   variance  total
+  1e-06     0.0008   0.2045    0.2953
+  1e-05     0.0004   0.1091    0.1995
+  0.0001    0.0002   0.0827    0.1729
+  0.001     0.0010   0.0581    0.1491
+  0.01      0.0042   0.0427    0.1369
+  0.1       0.0406   0.0296    0.1602
+  1         0.1540   0.0183    0.2623
+  10        0.3816   0.0104    0.4820
+Lowest total at lambda = 0.01.
+
+Check: for every degree, bias^2 + variance equals the average squared distance of the
+fits from the truth (asserted in make_numbers.py to 1e-9).
+Length 94 s: 10 steps + 5 s recap.

@@ -1,0 +1,25 @@
+4-37 three kinds of gradient descent: numbers on screen (from make_numbers_v2.py, asserted in make_gd3_animation.py)
+
+Six real patients (scikit-learn diabetes, rows [189, 4, 50, 76, 249, 215]), the same as Lectures 9 and 10:
+  BMI: [20.2, 23.0, 25.7, 29.0, 32.0, 35.1]
+  y:   [79, 135, 155, 170, 215, 263]
+  x = BMI - 27.5 = [-7.3, -4.5, -1.8, 1.5, 4.5, 7.6]
+Cost J = mean((theta0 + theta1*x - y)^2). Start (0, 0): J = 32,130.8. Bottom (normal equation): theta0 = 169.5, theta1 = 11.195, J = 120.2.
+Step size alpha = 0.01 for all three; 30 passes; one shuffle per pass (seed 0), shared by stochastic and mini-batch.
+
+First step:
+  batch      (all 6):  slopes [-339.0, -586.03]  ->  theta = [3.39, 5.86]
+  stochastic (BMI 29.0): error [-170.0], slopes [-340.0, -510.0]  ->  theta = [3.4, 5.1]
+  mini-batch (BMI 29.0, 25.7): errors [-170.0, -155.0], slopes [-325.0, 24.0]  ->  theta = [3.25, -0.24]
+
+After 30 passes:
+  batch (all 6)   updates  30  theta = [77.04, 11.2]  J = 8,669.0  highest J on the way = 32,130.8
+  mini-batch (2)  updates  90  theta = [147.31, 9.12]  J = 725.4  highest J on the way = 34,705.0
+  stochastic (1)  updates 180  theta = [165.45, 9.71]  J = 194.5  highest J on the way = 48,894.5
+
+Cost after passes 1, 5, 10, 20, 30:
+  batch (all 6)   28,457.6, 23,596.9, 19,300.7, 12,925.3, 8,669.0
+  mini-batch (2)  29,880.2, 15,889.1, 7,383.6, 1,929.8, 725.4
+  stochastic (1)  44,156.2, 17,850.4, 3,712.5, 355.6, 194.5
+
+Length 93 s: 10 steps + 5 s recap.

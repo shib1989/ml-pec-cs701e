@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<!-- 4-35-activation-interactive.html · Machine Learning (PEC-CS701E) · Unit 4 · Lecture 35 · SKF
+     Move z (the weighted sum of a neuron) and see sigmoid, tanh and ReLU, their values and their slopes.
+     Self-contained: no internet, no libraries. Numbers checked against Python (make_numbers.py, L35 "vals"). -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Activation functions: move z</title>
+<style>
+  body { font-family: Calibri, "Segoe UI", Arial, sans-serif; margin: 24px; color: #111827; background: #fff; }
+  h1 { color: #1B2A4A; font-size: 30px; margin: 0 0 4px; }
+  .sub { color: #6B7280; font-size: 18px; margin-bottom: 18px; }
+  .row { display: flex; gap: 18px; flex-wrap: wrap; }
+  .card { background: #F3F4F6; border-radius: 10px; padding: 12px 14px; flex: 1 1 300px; }
+  .card h2 { color: #1B2A4A; font-size: 22px; margin: 0 0 6px; }
+  .val { font-family: "Courier New", monospace; font-size: 20px; color: #1B2A4A; }
+  .slope { font-family: "Courier New", monospace; font-size: 20px; color: #CC2027; font-weight: bold; }
+  .ctl { font-size: 24px; color: #1B2A4A; font-weight: bold; display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+  input[type=range] { width: 520px; accent-color: #CC2027; }
+  #zval { color: #CC2027; font-family: "Courier New", monospace; min-width: 80px; }
+  canvas { background: #fff; border-radius: 6px; width: 100%; height: auto; }
+  .note { margin-top: 16px; font-size: 18px; color: #1B2A4A; }
+  .foot { margin-top: 18px; font-size: 14px; color: #6B7280; border-top: 2px solid #CC2027; padding-top: 6px; }
+</style>
+</head>
+<body>
+<h1>Move z and watch each squash and its slope</h1>
+<div class="sub">z = the weighted sum inside one neuron (w₁x₁ + w₂x₂ + b). Solid line: the activation. Red dot: your z. Red dashed line: the slope there.</div>
+<div class="ctl">z = <input id="z" type="range" min="-6" max="6" step="0.1" value="1.5"> <span id="zval">1.5</span>
+  <button id="b1">z = −2</button><button id="b2">z = 0</button><button id="b3">z = 1.5</button></div>
+<div class="row">
+  <div class="card"><h2>sigmoid σ(z) = 1 / (1 + e^−z)</h2><canvas id="c0" width="420" height="260"></canvas>
+    <div class="val" id="v0"></div><div class="slope" id="s0"></div></div>
+  <div class="card"><h2>tanh(z)</h2><canvas id="c1" width="420" height="260"></canvas>
+    <div class="val" id="v1"></div><div class="slope" id="s1"></div></div>
+  <div class="card"><h2>ReLU(z) = max(0, z)</h2><canvas id="c2" width="420" height="260"></canvas>
+    <div class="val" id="v2"></div><div class="slope" id="s2"></div></div>
+</div>
+<div class="note" id="note"></div>
+<div class="foot">Machine Learning (PEC-CS701E) · Unit 4 · Lecture 35 · SKF · Try: move z to 5. Which slopes almost vanish?</div>
+<script>
+// MATH-BEGIN
+const ACT = {
+  sig: (z) => 1 / (1 + Math.exp(-z)),
+  dsig: (z) => { const s = 1 / (1 + Math.exp(-z)); return s * (1 - s); },
+  tanh: (z) => Math.tanh(z),
+  dtanh: (z) => 1 - Math.tanh(z) ** 2,
+  relu: (z) => Math.max(0, z),
+  drelu: (z) => (z > 0 ? 1 : 0),
+};
+// MATH-END
+const FN = [["sig", "dsig", [-0.1, 1.1]], ["tanh", "dtanh", [-1.15, 1.15]], ["relu", "drelu", [-0.5, 6.2]]];
+const NAVY = "#1B2A4A", RED = "#CC2027", GREY = "#D1D5DB";
+function draw(k, z) {
+  const c = document.getElementById("c" + k), g = c.getContext("2d"), W = c.width, H = c.height;
+  const [f, df, [y0, y1]] = FN[k];
+  const X = (v) => 30 + (v + 6) / 12 * (W - 40), Y = (v) => H - 20 - (v - y0) / (y1 - y0) * (H - 30);
+  g.clearRect(0, 0, W, H);
+  g.strokeStyle = GREY; g.lineWidth = 1;
+  g.beginPath(); g.moveTo(X(-6), Y(0)); g.lineTo(X(6), Y(0)); g.moveTo(X(0), Y(y0)); g.lineTo(X(0), Y(y1)); g.stroke();
+  g.fillStyle = "#6B7280"; g.font = "14px Calibri, Arial";
+  for (const t of [-6, -3, 0, 3, 6]) g.fillText(String(t), X(t) - 6, H - 4);
+  g.strokeStyle = NAVY; g.lineWidth = 3; g.beginPath();
+  for (let i = 0; i <= 240; i++) { const v = -6 + i * 0.05; const p = [X(v), Y(ACT[f](v))]; i ? g.lineTo(...p) : g.moveTo(...p); }
+  g.stroke();
+  const val = ACT[f](z), s = ACT[df](z);
+  g.setLineDash([7, 5]); g.strokeStyle = RED; g.lineWidth = 2.5; g.beginPath();
+  g.moveTo(X(z - 1.5), Y(val - 1.5 * s)); g.lineTo(X(z + 1.5), Y(val + 1.5 * s)); g.stroke(); g.setLineDash([]);
+  g.fillStyle = RED; g.beginPath(); g.arc(X(z), Y(val), 7, 0, 2 * Math.PI); g.fill();
+  document.getElementById("v" + k).textContent = "value = " + val.toFixed(4);
+  document.getElementById("s" + k).textContent = "slope = " + s.toFixed(4);
+}
+function update() {
+  const z = parseFloat(document.getElementById("z").value);
+  document.getElementById("zval").textContent = z.toFixed(1);
+  for (let k = 0; k < 3; k++) draw(k, z);
+  const n = document.getElementById("note");
+  if (Math.abs(z) >= 4) n.textContent = "Far from 0: sigmoid and tanh are flat, so their slope is almost 0. Many such slopes multiplied = a vanishing gradient.";
+  else if (z <= 0) n.textContent = "z ≤ 0: ReLU outputs 0 and its slope is 0. This neuron is silent for this input.";
+  else n.textContent = "Near 0 the sigmoid slope is at most 0.25; tanh reaches 1; ReLU's slope is 1 for every positive z.";
+}
+document.getElementById("z").addEventListener("input", update);
+[["b1", -2], ["b2", 0], ["b3", 1.5]].forEach(([id, v]) => document.getElementById(id).addEventListener("click", () => { document.getElementById("z").value = v; update(); }));
+update();
+</script>
+</body>
+</html>
