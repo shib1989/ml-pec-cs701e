@@ -1,0 +1,9 @@
+t=0.3  JS: TP 43 FP 23 FN 10 TN 67 P 0.652 R 0.811 FPR 0.256
+        Py: TP 43 FP 23 FN 10 TN 67 P 0.652 R 0.811 FPR 0.256  SAME
+t=0.5  JS: TP 34 FP 17 FN 19 TN 73 P 0.667 R 0.642 FPR 0.189
+        Py: TP 34 FP 17 FN 19 TN 73 P 0.667 R 0.642 FPR 0.189  SAME
+t=0.7  JS: TP 28 FP 9 FN 25 TN 81 P 0.757 R 0.528 FPR 0.1
+        Py: TP 28 FP 9 FN 25 TN 81 P 0.757 R 0.528 FPR 0.1  SAME
+AUC JS 0.850  Py 0.851
+ALL MATCH
+Note: the HTML stores scores rounded to 4 decimals. Python roc_auc_score on those same stored scores = 0.85042, equal to the JS value 0.85042; on full-precision scores it is 0.851 (the slide value).
