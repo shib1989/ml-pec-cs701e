@@ -1,0 +1,22 @@
+2-10 gradient descent animation: numbers on screen (recomputed by make_gd_animation_a.py numbers)
+
+Six real patients (scikit-learn diabetes, rows [189, 4, 50, 76, 249, 215]):
+  BMI: [20.2, 23.0, 25.7, 29.0, 32.0, 35.1]
+  y:   [79, 135, 155, 170, 215, 263]
+  mean BMI = 27.5;  x = BMI - 27.5 = [-7.3, -4.5, -1.8, 1.5, 4.5, 7.6]
+  sum y = 1017;  sum x*y = 1758.1
+
+Start theta0 = 0, theta1 = 0:  errors e = [-79, -135, -155, -170, -215, -263];  J = 32,130.8
+Slopes: dJ/dtheta0 = 2*mean(e) = -339.00;  dJ/dtheta1 = 2*mean(e*x) = -586.03
+Step 1 (alpha = 0.02): theta0 = 6.78, theta1 = 11.721, J = 26,605.2
+
+  step   2: theta0 = 13.29, theta1 = 11.171, J = 24,522.1
+  step   3: theta0 = 19.54, theta1 = 11.196, J = 22,609.0
+  step  10: theta0 = 56.81, theta1 = 11.195, J = 12,819.0
+  step  25: theta0 = 108.41, theta1 = 11.195, J = 3,851.8
+  step  50: theta0 = 147.48, theta1 = 11.195, J = 604.9
+  step 100: theta0 = 166.64, theta1 = 11.195, J = 128.4
+  step 200: theta0 = 169.45, theta1 = 11.195, J = 120.2
+
+Exact (normal equation): theta0 (at BMI 27.5) = 169.5, theta1 = 11.195, J = 120.2;  in BMI units y-hat = -138.37 + 11.195 x BMI
+Length 84 s, 10 steps + 5 s recap

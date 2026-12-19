@@ -1,0 +1,17 @@
+2-17 SVM animation: numbers on screen (recomputed here and checked against numbers_b.json, made by make_numbers_b.py)
+
+Data: 100 iris flowers (scikit-learn iris rows 0-99): 50 setosa (y = -1), 50 versicolor (y = +1);
+  features: sepal length, sepal width (cm); 83 different points (some flowers share both numbers)
+
+Candidate lines (unit direction w, bias b, street width = 2 x nearest distance):
+  line 1: angle 40 deg, w = (0.643, -0.766), b = -1.152, width = 0.042 cm, nearest flower (4.5, 2.3)
+  line 2: angle 58 deg, w = (0.848, -0.530), b = -2.852, width = 0.063 cm, nearest flower (4.9, 2.4)
+  line 3: angle 45 deg, w = (0.707, -0.707), b = -1.626, width = 0.141 cm, nearest flower (4.5, 2.3)
+Hard-margin SVM (SVC linear, C = 1e6): w = (6.3178, -5.2648), b = -17.3212, ||w|| = 8.2239, width = 2/||w|| = 0.2432 cm
+Support vectors: (5.5, 3.5) y=-1, (4.5, 2.3) y=-1, (4.9, 2.4) y=+1, (5.4, 3.0) y=+1
+Hand check with 2-decimal w, b: f(4.5, 2.3) = 28.44 + (-12.1) + (-17.32) = -0.98  (exact: -1)
+New flower (5.0, 3.6): f = 31.6 + (-18.94) + (-17.32) = -4.66  (exact w: -4.69) -> setosa
+Refit without rows [2, 8, 11, 21, 23, 24, 26, 37, 38, 40, 53, 62, 71, 77, 78, 79, 82, 95, 96, 99]: w = [6.32, -5.26], b = -17.32 (unchanged)
+Soft margin C = 10: w = (3.999, -3.999), b = -8.999, width = 0.35 cm, inside the street = 8, wrong side = 0
+Soft margin C = 1: w = (2.227, -2.250), b = -4.942, width = 0.63 cm, inside the street = 14, wrong side = 0
+Flower (4.5, 2.3) at C = 1: y*f(x) = 0.093, slack xi = 1 - y*f(x) = 0.907

@@ -1,0 +1,39 @@
+2-10 gradient descent in two spaces: numbers on screen (recomputed by make_gd2_animation_a.py numbers)
+
+Six real patients (scikit-learn diabetes, rows [189, 4, 50, 76, 249, 215]):
+  BMI: [20.2, 23.0, 25.7, 29.0, 32.0, 35.1]
+  y:   [79, 135, 155, 170, 215, 263]
+  x = BMI - 27.5 = [-7.3, -4.5, -1.8, 1.5, 4.5, 7.6]
+
+Lecture 9's three lines as dots (theta0 = height at BMI 27.5, theta1 = slope, J):
+  too flat         (169.50, 0.000)  J = 3,400.6
+  too steep        (167.50, 17.000)  J = 1,006.1
+  best for the 6   (169.49, 11.195)  J = 120.2
+
+Start (0, 0): J = 32,130.8;  slopes dJ/dtheta0 = -339.00, dJ/dtheta1 = -586.03
+alpha = 0.02:
+  step   1: theta0 = 6.78, theta1 = 11.721, J = 26,605.2
+  step   2: theta0 = 13.29, theta1 = 11.171, J = 24,522.1
+  step   3: theta0 = 19.54, theta1 = 11.196, J = 22,609.0
+  step  10: theta0 = 56.81, theta1 = 11.195, J = 12,819.0
+  step  25: theta0 = 108.41, theta1 = 11.195, J = 3,851.8
+  step  50: theta0 = 147.48, theta1 = 11.195, J = 604.9
+  step 100: theta0 = 166.64, theta1 = 11.195, J = 128.4
+  step 200: theta0 = 169.45, theta1 = 11.195, J = 120.2
+Exact (normal equation): theta0 = 169.5, theta1 = 11.195, J = 120.2;  y-hat = -138.37 + 11.195 x BMI
+
+alpha = 0.04 (too big):
+  step   1: theta0 = 13.56, theta1 = 23.441, J = 28,362.6
+  step   2: theta0 = 26.04, theta1 = -2.200, J = 25,398.9
+  step   3: theta0 = 37.51, theta1 = 25.848, J = 23,160.6
+  step   6: theta0 = 66.72, theta1 = -7.983, J = 20,310.5
+  step  10: theta0 = 95.87, theta1 = -16.263, J = 25,275.3
+  step  20: theta0 = 137.52, theta1 = -56.152, J = 119,856.9
+  step  30: theta0 = 155.61, theta1 = -153.988, J = 714,462.3
+alpha = 0.002 (too small):
+  step   1: theta0 = 0.68, theta1 = 1.172, J = 31,250.5
+  step  10: theta0 = 6.66, theta1 = 7.491, J = 26,996.5
+  step  30: theta0 = 19.20, theta1 = 10.790, J = 22,713.6
+  compare alpha = 0.02 at step 30: J = 2,601.1
+
+Length 94 s, 11 steps + 5 s recap

@@ -1,0 +1,29 @@
+2-13 decision tree (ID3) animation: numbers on screen (recomputed by make_tree_animation_a.py numbers)
+
+Data: play-tennis table, Mitchell (1997) Table 3.2, 14 rows (a teaching example):
+  D1        Sunny     Hot       High      Weak      No       
+  D2        Sunny     Hot       High      Strong    No       
+  D3        Overcast  Hot       High      Weak      Yes      
+  D4        Rain      Mild      High      Weak      Yes      
+  D5        Rain      Cool      Normal    Weak      Yes      
+  D6        Rain      Cool      Normal    Strong    No       
+  D7        Overcast  Cool      Normal    Strong    Yes      
+  D8        Sunny     Mild      High      Weak      No       
+  D9        Sunny     Cool      Normal    Weak      Yes      
+  D10       Rain      Mild      Normal    Weak      Yes      
+  D11       Sunny     Mild      Normal    Strong    Yes      
+  D12       Overcast  Mild      High      Strong    Yes      
+  D13       Overcast  Hot       Normal    Weak      Yes      
+  D14       Rain      Mild      High      Strong    No       
+
+Root: 9 Yes, 5 No;  p+ = 0.643, p- = 0.357;  H = 0.4098 + 0.5305 = 0.9403
+  Outlook = Sunny: 2 Yes, 3 No, H = 0.971
+  Outlook = Overcast: 4 Yes, 0 No, H = 0.000
+  Outlook = Rain: 3 Yes, 2 No, H = 0.971
+  weighted H after Outlook = 0.694;  IG(Outlook) = 0.247
+IG at the root: Outlook 0.247, Humidity 0.152, Wind 0.048, Temperature 0.029
+Sunny days ['D1', 'D2', 'D8', 'D9', 'D11']: H = 0.971; IG Humidity 0.971, Temperature 0.571, Wind 0.020
+Rain days ['D4', 'D5', 'D6', 'D10', 'D14']: H = 0.971; IG Wind 0.971, Temperature 0.020, Humidity 0.020
+Final tree: Outlook? Sunny -> Humidity? (High -> No 0/3, Normal -> Yes 2/0); Overcast -> Yes 4/0; Rain -> Wind? (Strong -> No 0/2, Weak -> Yes 3/0)
+New day {'Outlook': 'Sunny', 'Temperature': 'Cool', 'Humidity': 'High', 'Wind': 'Strong', 'answer': 'No'}: Sunny -> High -> No
+Length 85 s, 10 steps + 5 s recap

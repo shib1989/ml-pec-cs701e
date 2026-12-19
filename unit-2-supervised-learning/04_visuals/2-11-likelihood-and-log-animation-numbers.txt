@@ -1,0 +1,22 @@
+2-11 likelihood and log animation: numbers on screen (recomputed by make_lik_animation_a.py numbers)
+
+Ten real tumours (breast cancer rows [53, 22, 371, 467, 131, 232, 526, 56, 439, 79], seed 6):
+  labels (1 = malignant): [1, 1, 0, 0, 1, 0, 0, 1, 0, 0]
+  mean radius: [18.22, 15.34, 15.19, 9.67, 15.46, 11.22, 13.46, 19.21, 14.02, 12.86]
+
+Model: each tumour malignant with chance p.  L(p) = p^4 (1-p)^6
+  p = 0.1: L = 5.31441e-05,  log L = -9.843
+  p = 0.2: L = 0.00041943,  log L = -7.777
+  p = 0.3: L = 0.000952957,  log L = -6.956
+  p = 0.4: L = 0.00119439,  log L = -6.730
+  p = 0.5: L = 0.000976562,  log L = -6.931
+  p = 0.7: L = 0.000175033,  log L = -8.651
+  p = 0.9: L = 6.561e-07,  log L = -14.237
+Peak at p = 0.4: L = 0.001194, log L = -6.73 = 4 x -0.916 + 6 x -0.511
+-log L / 10 = 0.673 (log loss of the model 'p = 0.4 for every tumour')
+
+All 569 tumours, p = 0.373 (212 malignant): L = 6.71e-164 (about 10^-163.2), sum of logs = -375.7
+zeros after the decimal point (from -log10 L): 10 tumours: 4.3, 50 tumours: 19.9, 100 tumours: 35.0, 569 tumours: 163.2
+float32 product becomes 0.0 after 135 tumours (data order); float64 limit about 10^-324
+
+Length 90 s, 10 steps + 5 s recap

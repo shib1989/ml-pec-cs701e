@@ -1,0 +1,23 @@
+2-15 KNN animation: numbers on screen (recomputed from numbers_b.json, made by make_numbers_b.py)
+
+12 known iris flowers (rows of the scikit-learn iris file, 0-based) -> (petal length, petal width) cm, kind:
+   1: row  52 -> (4.9, 1.5)  versicolor   d = 0.41
+   2: row  57 -> (3.3, 1.0)  versicolor   d = 1.92
+   3: row  60 -> (3.5, 1.0)  versicolor   d = 1.75
+   4: row  66 -> (4.5, 1.5)  versicolor   d = 0.64
+   5: row  74 -> (4.3, 1.3)  versicolor   d = 0.92
+   6: row  81 -> (3.7, 1.0)  versicolor   d = 1.58
+   7: row 107 -> (6.3, 1.8)  virginica   d = 1.30
+   8: row 122 -> (6.7, 2.0)  virginica   d = 1.70
+   9: row 126 -> (4.8, 1.8)  virginica   d = 0.22
+  10: row 129 -> (5.8, 1.6)  virginica   d = 0.85
+  11: row 132 -> (5.6, 2.2)  virginica   d = 0.67
+  12: row 143 -> (5.9, 2.3)  virginica   d = 0.98
+
+New flower: row 146 -> (5.0, 1.9), truly virginica
+Flower 9 by hand: sqrt(0.2^2 + 0.1^2) = sqrt(0.05) = 0.22
+Sorted (rank: flower, d, kind): 1: 9, 0.22, virginica; 2: 1, 0.41, versicolor; 3: 4, 0.64, versicolor; 4: 11, 0.67, virginica; 5: 10, 0.85, virginica; 6: 5, 0.92, versicolor; 7: 12, 0.98, virginica; 8: 7, 1.30, virginica; 9: 6, 1.58, versicolor; 10: 8, 1.70, virginica; 11: 3, 1.75, versicolor; 12: 2, 1.92, versicolor
+k = 3 votes (versicolor, virginica) = [2, 1] -> versicolor
+k = 5 votes = [2, 3] -> virginica
+k = 1 -> virginica;  k = 7 votes = [3, 4] -> virginica
+Circle radius: k = 3 -> 0.64 cm, k = 5 -> 0.85 cm (drawn 0.04 larger so the edge flower sits inside)
