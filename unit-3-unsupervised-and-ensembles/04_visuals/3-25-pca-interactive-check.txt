@@ -1,0 +1,5 @@
+wrote /mnt/attach/project-files/course-materials/machine-learning/unit-3-unsupervised-and-ensembles/04_visuals/3-25-pca-interactive.html
+angle  30°: JavaScript 1.695329   numpy 1.695329   kept 84.8%
+angle  45°: JavaScript 1.802897   numpy 1.802897   kept 90.1%
+angle 135°: JavaScript 0.197103   numpy 0.197103   kept 9.9%
+JS matches numpy for all 3 angles
