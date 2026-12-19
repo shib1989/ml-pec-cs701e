@@ -1,0 +1,1269 @@
+{
+ "L1": {
+  "sms": [
+   [
+    "FREE recharge offer, click now",
+    1
+   ],
+   [
+    "You WON 5000 rupees, claim FREE gift",
+    1
+   ],
+   [
+    "Update your KYC, click this link now",
+    1
+   ],
+   [
+    "FREE data pack, click here",
+    1
+   ],
+   [
+    "Loan approved, click to claim",
+    1
+   ],
+   [
+    "Train is late by 10 minutes",
+    0
+   ],
+   [
+    "Are you free this evening?",
+    0
+   ],
+   [
+    "Class at 10 tomorrow, bring notes",
+    0
+   ],
+   [
+    "Buy fish on the way home",
+    0
+   ],
+   [
+    "Click a photo of the notice board",
+    0
+   ]
+  ],
+  "words": [
+   "free",
+   "click",
+   "claim",
+   "now",
+   "train",
+   "class"
+  ],
+  "word_counts": {
+   "free": [
+    3,
+    1
+   ],
+   "click": [
+    4,
+    1
+   ],
+   "claim": [
+    2,
+    0
+   ],
+   "now": [
+    2,
+    0
+   ],
+   "train": [
+    0,
+    1
+   ],
+   "class": [
+    0,
+    1
+   ]
+  },
+  "rule_wrong": [
+   "Update your KYC, click this link now",
+   "Loan approved, click to claim",
+   "Are you free this evening?"
+  ],
+  "thresholds": [
+   4.35,
+   4.45,
+   4.55,
+   4.65,
+   4.75,
+   4.85,
+   4.95,
+   5.05,
+   5.15,
+   5.25
+  ],
+  "wrong": [
+   25,
+   21,
+   15,
+   12,
+   7,
+   7,
+   8,
+   10,
+   16,
+   18
+  ],
+  "best_t": 4.75,
+  "best_wrong": 7,
+  "setosa_t": 2.45,
+  "setosa_wrong": 0,
+  "pl_vers": [
+   4.7,
+   4.5,
+   4.9,
+   4.0,
+   4.6,
+   4.5,
+   4.7,
+   3.3,
+   4.6,
+   3.9,
+   3.5,
+   4.2,
+   4.0,
+   4.7,
+   3.6,
+   4.4,
+   4.5,
+   4.1,
+   4.5,
+   3.9,
+   4.8,
+   4.0,
+   4.9,
+   4.7,
+   4.3,
+   4.4,
+   4.8,
+   5.0,
+   4.5,
+   3.5,
+   3.8,
+   3.7,
+   3.9,
+   5.1,
+   4.5,
+   4.5,
+   4.7,
+   4.4,
+   4.1,
+   4.0,
+   4.4,
+   4.6,
+   4.0,
+   3.3,
+   4.2,
+   4.2,
+   4.2,
+   4.3,
+   3.0,
+   4.1
+  ],
+  "pl_virg": [
+   6.0,
+   5.1,
+   5.9,
+   5.6,
+   5.8,
+   6.6,
+   4.5,
+   6.3,
+   5.8,
+   6.1,
+   5.1,
+   5.3,
+   5.5,
+   5.0,
+   5.1,
+   5.3,
+   5.5,
+   6.7,
+   6.9,
+   5.0,
+   5.7,
+   4.9,
+   6.7,
+   4.9,
+   5.7,
+   6.0,
+   4.8,
+   4.9,
+   5.6,
+   5.8,
+   6.1,
+   6.4,
+   5.6,
+   5.1,
+   5.6,
+   6.1,
+   5.6,
+   5.5,
+   4.8,
+   5.4,
+   5.6,
+   5.1,
+   5.1,
+   5.9,
+   5.7,
+   5.2,
+   5.0,
+   5.2,
+   5.4,
+   5.1
+  ],
+  "few_vers": [
+   4.0,
+   4.4,
+   4.8
+  ],
+  "few_virg": [
+   6.7,
+   6.9,
+   5.6
+  ],
+  "few_t": 5.2,
+  "few_wrong": 16,
+  "full_wrong_on_rest": 6,
+  "n_rest": 94,
+  "py": {
+   "code": "from sklearn.datasets import load_iris\nX, y = load_iris(return_X_y=True)\nkeep = y > 0                       # versicolor (1), virginica (2)\npetal, name = X[keep, 2], y[keep]  # petal length in cm\n\nbest_t, best_wrong = None, 999\nfor t in [4.55, 4.65, 4.75, 4.95]:\n    wrong = ((petal > t) != (name == 2)).sum()\n    print(\"threshold\", t, \"cm -> mistakes\", wrong)\n    if wrong < best_wrong:\n        best_t, best_wrong = t, wrong\nprint(\"learned rule: petal >\", best_t, \"cm -> virginica\")",
+   "out": "threshold 4.55 cm -> mistakes 15\nthreshold 4.65 cm -> mistakes 12\nthreshold 4.75 cm -> mistakes 7\nthreshold 4.95 cm -> mistakes 8\nlearned rule: petal > 4.75 cm -> virginica"
+  }
+ },
+ "L2": {
+  "rows": [
+   [
+    5.1,
+    3.5,
+    1.4,
+    0.2,
+    "setosa"
+   ],
+   [
+    7.0,
+    3.2,
+    4.7,
+    1.4,
+    "versicolor"
+   ],
+   [
+    6.3,
+    3.3,
+    6.0,
+    2.5,
+    "virginica"
+   ],
+   [
+    6.4,
+    3.2,
+    4.5,
+    1.5,
+    "versicolor"
+   ],
+   [
+    5.8,
+    2.7,
+    5.1,
+    1.9,
+    "virginica"
+   ]
+  ],
+  "line_c": 6.45,
+  "line_wrong": 4,
+  "line_cs": [
+   6.05,
+   6.15,
+   6.25,
+   6.35,
+   6.45,
+   6.55,
+   6.65,
+   6.75,
+   6.85,
+   6.95
+  ],
+  "line_ws": [
+   12,
+   8,
+   7,
+   6,
+   4,
+   5,
+   7,
+   7,
+   7,
+   10
+  ],
+  "new": [
+   4.9,
+   1.6
+  ],
+  "new_sum": 6.5,
+  "new_class": "virginica",
+  "acc": 96.0,
+  "thr_acc": 93.0,
+  "sepal_best_t": 6.15,
+  "sepal_best_wrong": 27,
+  "py": {
+   "code": "import numpy as np\nfrom sklearn.datasets import load_iris\nX, y = load_iris(return_X_y=True)\nkeep = y > 0                              # versicolor, virginica\nL, W, name = X[keep, 2], X[keep, 3], y[keep]\n\nguess = np.where(L + W > 6.45, 2, 1)      # the line rule\nright = (guess == name).sum()\nprint(\"flowers:\", len(name))\nprint(\"right:\", right, \" wrong:\", len(name) - right)\nprint(\"accuracy:\", right / len(name))",
+   "out": "flowers: 100\nright: 96  wrong: 4\naccuracy: 0.96"
+  }
+ },
+ "L3": {
+  "a": -117.8,
+  "b": 10.23,
+  "pred30": 189.0,
+  "n": 442,
+  "patients": [
+   [
+    32.1,
+    151,
+    211.0,
+    60.0
+   ],
+   [
+    21.6,
+    75,
+    103.0,
+    28.0
+   ],
+   [
+    30.5,
+    141,
+    194.0,
+    53.0
+   ]
+  ],
+  "mae": 51.8,
+  "ymin": 25,
+  "ymax": 346,
+  "median": 140.5,
+  "bmi_t": 27.05,
+  "bmi_acc": 71.5,
+  "co2_start": "1990-01-01",
+  "co2_end": "1994-12-01",
+  "co2_y": [
+   353.65,
+   354.65,
+   355.48,
+   356.18,
+   357.07,
+   356.08,
+   354.68,
+   352.9,
+   350.94,
+   351.23,
+   352.7,
+   354.14,
+   354.68,
+   355.65,
+   357.2,
+   358.6,
+   359.25,
+   358.18,
+   356.05,
+   353.86,
+   352.12,
+   352.25,
+   353.74,
+   355.02,
+   355.9,
+   356.68,
+   357.9,
+   359.07,
+   359.54,
+   359.12,
+   357.0,
+   354.86,
+   353.02,
+   353.42,
+   354.2,
+   355.35,
+   356.68,
+   357.18,
+   358.43,
+   359.32,
+   360.18,
+   359.5,
+   357.42,
+   355.32,
+   353.77,
+   354.06,
+   355.35,
+   356.77,
+   358.32,
+   358.9,
+   359.93,
+   361.22,
+   361.65,
+   360.9,
+   359.46,
+   357.38,
+   355.92,
+   356.02,
+   357.57,
+   359.06
+  ],
+  "co2_line": [
+   354.18,
+   0.896
+  ],
+  "co2_mae": 1.89,
+  "co2_swing": 10.7,
+  "py": {
+   "code": "import numpy as np\nfrom sklearn.datasets import load_diabetes\nX, y = load_diabetes(return_X_y=True, scaled=False)\nbmi = X[:, 2]                     # body mass index of 442 patients\nb, a = np.polyfit(bmi, y, 1)      # best straight line y = a + b*bmi\nprint(\"line: y =\", round(a, 1), \"+\", round(b, 2), \"* bmi\")\nprint(\"predict for bmi 30:\", round(a + b * 30))\nmiss = np.abs(y - (a + b * bmi))\nprint(\"average miss:\", round(miss.mean(), 1))",
+   "out": "line: y = -117.8 + 10.23 * bmi\npredict for bmi 30: 189\naverage miss: 51.8"
+  }
+ },
+ "L4": {
+  "sizes": [
+   62,
+   50,
+   38
+  ],
+  "crosstab": [
+   [
+    0,
+    48,
+    14
+   ],
+   [
+    50,
+    0,
+    0
+   ],
+   [
+    0,
+    2,
+    36
+   ]
+  ],
+  "agree": 134,
+  "agree_pct": 89.3,
+  "gb": [
+   1.2,
+   1.5,
+   1.4,
+   8.0,
+   8.4,
+   7.9
+  ],
+  "gb_sorted": [
+   1.2,
+   1.4,
+   1.5,
+   7.9,
+   8.0,
+   8.4
+  ],
+  "gaps": [
+   0.2,
+   0.1,
+   6.4,
+   0.1,
+   0.4
+  ],
+  "big_gap": 6.4,
+  "mean_lo": 1.37,
+  "mean_hi": 8.1,
+  "hist_counts": [
+   24,
+   26,
+   0,
+   0,
+   3,
+   8,
+   18,
+   25,
+   18,
+   17,
+   7,
+   4
+  ],
+  "hist_edges": [
+   1.0,
+   1.5,
+   2.0,
+   2.5,
+   3.0,
+   3.5,
+   4.0,
+   4.5,
+   5.0,
+   5.5,
+   6.0,
+   6.5,
+   7.0
+  ],
+  "digits_shape": [
+   1797,
+   64
+  ],
+  "pca_var": 28.5,
+  "noise_sizes": [
+   56,
+   76,
+   68
+  ],
+  "py": {
+   "code": "import numpy as np\nfrom sklearn.datasets import load_iris\nfrom sklearn.cluster import KMeans\nX, y = load_iris(return_X_y=True)        # we will NOT give y to the model\nkm = KMeans(n_clusters=3, n_init=10, random_state=0).fit(X)\ngroups = km.labels_                       # one group number per flower\nprint(\"flowers in each group:\", np.bincount(groups))\nfor g in range(3):                        # now peek at the real names\n    print(\"group\", g, \"real names:\", np.bincount(y[groups == g], minlength=3))",
+   "out": "flowers in each group: [62 50 38]\ngroup 0 real names: [ 0 48 14]\ngroup 1 real names: [50  0  0]\ngroup 2 real names: [ 0  2 36]"
+  }
+ },
+ "L5": {
+  "n": 569,
+  "n_train": 455,
+  "n_test": 114,
+  "n_benign": 357,
+  "n_malig": 212,
+  "depths": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "tr_acc": [
+   92.2,
+   95.2,
+   97.1,
+   98.4,
+   99.2,
+   99.6,
+   99.9,
+   100.0,
+   100.0,
+   100.0,
+   100.0,
+   100.0
+  ],
+  "te_acc": [
+   91.0,
+   92.8,
+   93.6,
+   93.9,
+   94.1,
+   93.9,
+   93.9,
+   93.6,
+   93.5,
+   93.5,
+   93.5,
+   93.5
+  ],
+  "best_depth": 5,
+  "sizes": [
+   20,
+   40,
+   80,
+   160,
+   320,
+   455
+  ],
+  "lc_tr": [
+   100.0,
+   100.0,
+   100.0,
+   100.0,
+   100.0,
+   100.0
+  ],
+  "lc_te": [
+   90.3,
+   90.4,
+   91.1,
+   91.7,
+   91.6,
+   93.5
+  ],
+  "split_scores": [
+   93.9,
+   95.6,
+   94.7,
+   95.6,
+   92.1,
+   90.4,
+   96.5,
+   93.0,
+   88.6,
+   94.7,
+   93.9,
+   91.2,
+   88.6,
+   94.7,
+   94.7,
+   97.4,
+   89.5,
+   97.4,
+   92.1,
+   93.9
+  ],
+  "split_min": 88.6,
+  "split_max": 97.4,
+  "py": {
+   "code": "from sklearn.datasets import load_breast_cancer\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.tree import DecisionTreeClassifier\nX, y = load_breast_cancer(return_X_y=True)          # 569 patients\nX_tr, X_te, y_tr, y_te = train_test_split(\n    X, y, test_size=0.2, random_state=0, stratify=y)\nprint(\"train:\", len(y_tr), \" test:\", len(y_te))\nfor depth in [1, 4, None]:                          # None = grow fully\n    m = DecisionTreeClassifier(max_depth=depth, random_state=0)\n    m.fit(X_tr, y_tr)\n    print(\"depth\", depth, \" train\", round(m.score(X_tr, y_tr), 3),\n          \" test\", round(m.score(X_te, y_te), 3))",
+   "out": "train: 455  test: 114\ndepth 1  train 0.927  test 0.886\ndepth 4  train 0.978  test 0.939\ndepth None  train 1.0  test 0.939"
+  },
+  "darts": {
+   "lb_lv": [
+    [
+     0.24,
+     -0.31
+    ],
+    [
+     0.05,
+     -0.07
+    ],
+    [
+     -0.05,
+     -0.03
+    ],
+    [
+     -0.24,
+     -0.03
+    ],
+    [
+     -0.1,
+     0.4
+    ],
+    [
+     0.03,
+     -0.04
+    ],
+    [
+     -0.03,
+     -0.08
+    ],
+    [
+     -0.13,
+     -0.05
+    ],
+    [
+     0.06,
+     -0.03
+    ],
+    [
+     0.11,
+     -0.02
+    ]
+   ],
+   "lb_hv": [
+    [
+     0.01,
+     0.7
+    ],
+    [
+     0.25,
+     -0.23
+    ],
+    [
+     -0.08,
+     0.24
+    ],
+    [
+     0.87,
+     -0.12
+    ],
+    [
+     -0.11,
+     0.45
+    ],
+    [
+     -0.4,
+     -0.13
+    ],
+    [
+     0.4,
+     0.26
+    ],
+    [
+     0.04,
+     0.3
+    ],
+    [
+     -1.27,
+     0.46
+    ],
+    [
+     -0.43,
+     -0.75
+    ]
+   ],
+   "hb_lv": [
+    [
+     0.58,
+     0.53
+    ],
+    [
+     0.5,
+     0.32
+    ],
+    [
+     0.55,
+     0.44
+    ],
+    [
+     0.72,
+     0.54
+    ],
+    [
+     0.57,
+     0.58
+    ],
+    [
+     0.53,
+     0.34
+    ],
+    [
+     0.62,
+     0.52
+    ],
+    [
+     0.52,
+     0.36
+    ],
+    [
+     0.58,
+     0.15
+    ],
+    [
+     0.63,
+     0.51
+    ]
+   ],
+   "hb_hv": [
+    [
+     -0.19,
+     0.48
+    ],
+    [
+     0.12,
+     0.79
+    ],
+    [
+     -0.37,
+     0.04
+    ],
+    [
+     0.87,
+     0.97
+    ],
+    [
+     -0.42,
+     0.23
+    ],
+    [
+     0.7,
+     0.18
+    ],
+    [
+     1.27,
+     -0.09
+    ],
+    [
+     0.71,
+     -0.02
+    ],
+    [
+     1.18,
+     0.44
+    ],
+    [
+     0.38,
+     -0.32
+    ]
+   ]
+  },
+  "dart_stats": {
+   "lb_lv": {
+    "aim": 0.03,
+    "spread": 0.16
+   },
+   "lb_hv": {
+    "aim": 0.14,
+    "spread": 0.58
+   },
+   "hb_lv": {
+    "aim": 0.72,
+    "spread": 0.13
+   },
+   "hb_hv": {
+    "aim": 0.5,
+    "spread": 0.67
+   }
+  }
+ },
+ "curve": {
+  "xtr": [
+   0.003,
+   0.017,
+   0.034,
+   0.041,
+   0.27,
+   0.544,
+   0.607,
+   0.637,
+   0.729,
+   0.73,
+   0.813,
+   0.816,
+   0.857,
+   0.913,
+   0.935
+  ],
+  "ytr": [
+   -0.164,
+   -0.029,
+   0.133,
+   0.358,
+   1.253,
+   -0.305,
+   -0.281,
+   -0.925,
+   -0.903,
+   -0.766,
+   -0.899,
+   -1.101,
+   -1.013,
+   -0.634,
+   -0.342
+  ],
+  "xte": [
+   0.135,
+   0.31,
+   0.322,
+   0.338,
+   0.358,
+   0.389,
+   0.392,
+   0.486,
+   0.525,
+   0.572,
+   0.594,
+   0.688,
+   0.721,
+   0.889,
+   0.934
+  ],
+  "yte": [
+   0.672,
+   1.294,
+   1.389,
+   1.301,
+   1.107,
+   0.732,
+   0.326,
+   0.087,
+   0.008,
+   -0.759,
+   -0.458,
+   -0.818,
+   -0.809,
+   -0.938,
+   -0.568
+  ],
+  "train_err": [
+   0.328,
+   0.324,
+   0.109,
+   0.108,
+   0.107,
+   0.076,
+   0.079,
+   0.076,
+   0.076,
+   0.066,
+   0.062,
+   0.022
+  ],
+  "test_err": [
+   0.64,
+   0.6,
+   0.201,
+   0.197,
+   0.206,
+   0.217,
+   0.173,
+   0.285,
+   0.279,
+   2.125,
+   7.154,
+   8.915
+  ],
+  "coef": {
+   "1": [
+    -0.3374716882142284,
+    -0.6232339425858444
+   ],
+   "3": [
+    0.12726801864179865,
+    -3.060981432032532,
+    -0.08601923922011456,
+    3.3309350863143514
+   ],
+   "9": [
+    -0.014462077149870927,
+    -2.6906486648992263,
+    -0.43495646485366996,
+    4.971763091365873,
+    11.113516345318189,
+    -22.41880811725869,
+    -24.08345287209529,
+    39.60987097382976,
+    14.243009170484848,
+    -18.50807046273946
+   ],
+   "12": [
+    -3.874951154230892,
+    61.099475043716424,
+    -218.53979028435663,
+    -360.50526409639923,
+    2240.6611224962517,
+    -66.85404679372502,
+    -7268.54232008586,
+    2370.9188573863566,
+    11067.235128399114,
+    -3611.9736435917994,
+    -8363.814949874293,
+    1633.8865640113447,
+    2573.2102028699496
+   ]
+  },
+  "best_deg": 7
+ },
+ "L6": {
+  "inputs": [
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    1
+   ]
+  ],
+  "seen": [
+   [
+    1,
+    1,
+    1
+   ],
+   [
+    0,
+    0,
+    0
+   ],
+   [
+    1,
+    0,
+    1
+   ]
+  ],
+  "rules": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    1
+   ],
+   [
+    0,
+    0,
+    1,
+    0
+   ],
+   [
+    0,
+    0,
+    1,
+    1
+   ],
+   [
+    0,
+    1,
+    0,
+    0
+   ],
+   [
+    0,
+    1,
+    0,
+    1
+   ],
+   [
+    0,
+    1,
+    1,
+    0
+   ],
+   [
+    0,
+    1,
+    1,
+    1
+   ],
+   [
+    1,
+    0,
+    0,
+    0
+   ],
+   [
+    1,
+    0,
+    0,
+    1
+   ],
+   [
+    1,
+    0,
+    1,
+    0
+   ],
+   [
+    1,
+    0,
+    1,
+    1
+   ],
+   [
+    1,
+    1,
+    0,
+    0
+   ],
+   [
+    1,
+    1,
+    0,
+    1
+   ],
+   [
+    1,
+    1,
+    1,
+    0
+   ],
+   [
+    1,
+    1,
+    1,
+    1
+   ]
+  ],
+  "ok": [
+   [
+    0,
+    0,
+    1,
+    1
+   ],
+   [
+    0,
+    1,
+    1,
+    1
+   ]
+  ],
+  "setosa_max": 1.9,
+  "vers_min": 3.0,
+  "knobs": {
+   "1": 2,
+   "3": 4,
+   "9": 10,
+   "12": 13
+  },
+  "py": {
+   "code": "import itertools\ndays = [(0, 0), (0, 1), (1, 0), (1, 1)]      # (cloudy, monsoon month)\nseen = {(1, 1): 1, (0, 0): 0, (1, 0): 1}     # 3 days we saw: umbrella?\nrules = list(itertools.product([0, 1], repeat=4))\nprint(\"all rules:\", len(rules))\nkeep = [rl for rl in rules\n        if all(rl[days.index(d)] == ans for d, ans in seen.items())]\nprint(\"rules that fit all 3 days:\", len(keep))\nfor rl in keep:\n    print(dict(zip(days, rl)))",
+   "out": "all rules: 16\nrules that fit all 3 days: 2\n{(0, 0): 0, (0, 1): 0, (1, 0): 1, (1, 1): 1}\n{(0, 0): 0, (0, 1): 1, (1, 0): 1, (1, 1): 1}"
+  }
+ },
+ "L7": {
+  "acc": {
+   "knn": 77.8,
+   "tree": 66.7,
+   "linear": 73.3
+  },
+  "q": [
+   5.9,
+   2.95
+  ],
+  "near": [
+   [
+    5.9,
+    3.0,
+    0.05,
+    "versicolor"
+   ],
+   [
+    5.9,
+    3.0,
+    0.05,
+    "virginica"
+   ],
+   [
+    6.0,
+    3.0,
+    0.11,
+    "virginica"
+   ],
+   [
+    6.0,
+    2.9,
+    0.11,
+    "versicolor"
+   ],
+   [
+    5.8,
+    2.8,
+    0.18,
+    "virginica"
+   ]
+  ],
+  "vote": [
+   0,
+   2,
+   3
+  ],
+  "knn_says": "virginica",
+  "tree_says": "versicolor",
+  "lin_says": "versicolor",
+  "circ_lin": 41.1,
+  "circ_knn": 100.0,
+  "stair": {
+   "2": 89.0,
+   "6": 95.0
+  },
+  "stair_lin": 96.0,
+  "py": {
+   "code": "from sklearn.datasets import load_iris\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.neighbors import KNeighborsClassifier\nfrom sklearn.tree import DecisionTreeClassifier\nfrom sklearn.linear_model import LogisticRegression\nX, y = load_iris(return_X_y=True)\nX = X[:, :2]                                   # sepal length, sepal width\nX_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.3, random_state=0, stratify=y)\nfor name, m in [(\"KNN, k=5\", KNeighborsClassifier(5)),\n                (\"tree, depth 3\", DecisionTreeClassifier(max_depth=3, random_state=0)),\n                (\"linear\", LogisticRegression(max_iter=1000))]:\n    m.fit(X_tr, y_tr)\n    print(name.ljust(14), \"test accuracy:\", round(m.score(X_te, y_te), 3))",
+   "out": "KNN, k=5       test accuracy: 0.778\ntree, depth 3  test accuracy: 0.667\nlinear         test accuracy: 0.733"
+  }
+ },
+ "L8": {
+  "shape": [
+   150,
+   4
+  ],
+  "class_counts": [
+   50,
+   50,
+   50
+  ],
+  "n_train": 120,
+  "n_test": 30,
+  "test_counts": [
+   10,
+   10,
+   10
+  ],
+  "right": 29,
+  "knn_acc": 96.7,
+  "tree_acc": 96.7,
+  "cm": [
+   [
+    10,
+    0,
+    0
+   ],
+   [
+    0,
+    10,
+    0
+   ],
+   [
+    0,
+    1,
+    9
+   ]
+  ],
+  "first5": [
+   [
+    7.3,
+    2.9,
+    6.3,
+    1.8,
+    "virginica",
+    "virginica"
+   ],
+   [
+    4.9,
+    3.1,
+    1.5,
+    0.1,
+    "setosa",
+    "setosa"
+   ],
+   [
+    5.1,
+    2.5,
+    3.0,
+    1.1,
+    "versicolor",
+    "versicolor"
+   ],
+   [
+    4.8,
+    3.4,
+    1.6,
+    0.2,
+    "setosa",
+    "setosa"
+   ],
+   [
+    5.0,
+    3.5,
+    1.6,
+    0.6,
+    "setosa",
+    "setosa"
+   ]
+  ],
+  "one_train": 100.0,
+  "one_test": 96.7,
+  "seed_range": [
+   100.0,
+   96.7,
+   96.7,
+   93.3,
+   93.3
+  ],
+  "miss": [
+   [
+    4.9,
+    2.5,
+    4.5,
+    1.7,
+    "virginica",
+    "versicolor"
+   ]
+  ],
+  "py": {
+   "code": "from sklearn.datasets import load_iris\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.neighbors import KNeighborsClassifier\n\nX, y = load_iris(return_X_y=True)                    # 1. load\nprint(\"data:\", X.shape)\nX_tr, X_te, y_tr, y_te = train_test_split(           # 2. split\n    X, y, test_size=0.2, random_state=1, stratify=y)\nprint(\"train:\", len(y_tr), \" test:\", len(y_te))\nmodel = KNeighborsClassifier(n_neighbors=5)          # 3. choose\nmodel.fit(X_tr, y_tr)                                # 4. learn\nprint(\"first 5 guesses:\", model.predict(X_te[:5]))   # 5. predict\nprint(\"first 5 answers:\", y_te[:5])\nprint(\"test accuracy:\", round(model.score(X_te, y_te), 3))  # 6. check",
+   "out": "data: (150, 4)\ntrain: 120  test: 30\nfirst 5 guesses: [2 0 1 0 0]\nfirst 5 answers: [2 0 1 0 0]\ntest accuracy: 0.967"
+  }
+ }
+}
